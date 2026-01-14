@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signature Menu | White House Premium Selection</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container-web">
+        <nav class="navbar">
+            <a href="index.html" class="nav-brand">WHITE HOUSE</a>
+            <div class="nav-status">
+                <span class="status-dot"></span> OPEN NOW
+            </div>
+        </nav>
+
+        <header class="menu-header fade-in">
+            <h2 class="section-title">Signature Menu</h2>
+            <div class="search-wrap">
+                <input type="text" id="searchInput" placeholder="Cari hidangan favorit Anda..." onkeyup="searchMenu()">
+            </div>
+        </header>
+
+        <section class="category-nav fade-in">
+            <div class="cat-item active" onclick="renderMenu('coffee')">
+                <span class="cat-label">COFFEE</span>
+            </div>
+            <div class="cat-item" onclick="renderMenu('non-coffee')">
+                <span class="cat-label">NON COFFE</span>
+            </div>
+            <div class="cat-item" onclick="renderMenu('snacks')">
+                <span class="cat-label">SNACKS</span>
+            </div>
+            <div class="cat-item" onclick="renderMenu('berat')">
+                <span class="cat-label">HEAFY FOOD</span>
+            </div>
+        </section>
+
+        <main class="menu-grid" id="menu-list">
+            </main>
+
+        <div class="cart-floating" id="floating-cart" onclick="window.location.href='checkout.html'" style="display: none;">
+            <div class="cart-info">
+                <span class="total-label">TOTAL PESANAN</span>
+                <span class="total-value" id="total-price">Rp 0</span>
+            </div>
+            <button class="btn-checkout-capsule">CHECKOUT ➔</button>
+        </div>
+
+        <footer class="footer-web">
+            <p>&copy; 2026 WHITE HOUSE PREMIUM SELECTION. ALL RIGHTS RESERVED.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

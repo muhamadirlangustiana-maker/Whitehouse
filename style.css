@@ -1,0 +1,210 @@
+/* ==========================================================
+   WHITE HOUSE - MASTER LUXURY CSS (FINAL VERSION)
+   Design: Symmetrical Desktop, Gold Accents, & Full Logic UI
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --navy: #0a1128;        /* Midnight Navy */
+    --gold: #c5a059;        /* Champagne Gold */
+    --white: #ffffff;
+    --bg-body: #f4f4f4;     /* Outer Canvas */
+    --border: #eeeeee;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Global Reset --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: var(--bg-body);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--navy);
+    line-height: 1.6;
+}
+
+/* --- Container Web (Pusat Simetri Desktop) --- */
+.container-web {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+    box-shadow: 0 0 60px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* --- Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 8px; height: 8px; background: #27ae60; border-radius: 50%;
+    box-shadow: 0 0 8px #27ae60; display: inline-block; margin-right: 5px;
+}
+
+/* --- HERO SECTION (INDEX) --- */
+.hero-web {
+    height: 85vh;
+    width: 100%;
+    background: linear-gradient(rgba(10, 17, 40, 0.7), rgba(10, 17, 40, 0.7)), 
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1500');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column; /* SUSUN KE BAWAH */
+    align-items: center;
+    color: var(--white);
+}
+
+.hero-tagline { letter-spacing: 10px; font-weight: 300; margin-bottom: 20px; font-size: 12px; color: var(--gold); }
+.hero-title { font-family: 'Cinzel', serif; font-size: 64px; margin: 0; text-transform: uppercase; }
+.hero-line { width: 60px; height: 2px; background: var(--gold); margin: 25px 0; }
+.hero-sub { letter-spacing: 5px; font-size: 16px; margin-bottom: 40px; text-transform: uppercase; }
+
+.btn-hero-outline {
+    padding: 15px 45px; border: 1px solid var(--gold); color: var(--gold);
+    text-decoration: none; font-weight: 700; font-size: 12px; letter-spacing: 2px;
+    transition: var(--transition); text-transform: uppercase;
+}
+.btn-hero-outline:hover { background: var(--gold); color: var(--navy); transform: scale(1.05); }
+
+/* --- MAIN INFO & PHILOSOPHY (INDEX) --- */
+.main-info { padding: 80px 60px; text-align: center; }
+.info-grid {
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 40px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; margin-bottom: 80px;
+}
+.info-box { flex: 1; }
+.info-divider { width: 1px; height: 40px; background: #ddd; }
+.info-label { display: block; font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+.info-value { font-size: 13px; color: #1a1a1a; }
+
+.img-philosophy { width: 100%; height: 400px; object-fit: cover; box-shadow: 0 20px 40px rgba(0,0,0,0.1); margin-top: 30px; }
+
+/* --- MENU PAGE GRID --- */
+.menu-header { padding: 60px 60px 20px; text-align: center; }
+.search-wrap { max-width: 450px; margin: 0 auto 40px; border-bottom: 2px solid var(--gold); }
+.search-wrap input { width: 100%; padding: 12px; border: none; outline: none; text-align: center; font-family: 'Montserrat'; background: transparent; }
+
+.category-nav { display: flex; justify-content: center; gap: 40px; margin-bottom: 50px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+.cat-item { cursor: pointer; padding-bottom: 5px; border-bottom: 2px solid transparent; transition: 0.3s; }
+.cat-item.active { border-bottom: 2px solid var(--gold); }
+.cat-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; opacity: 0.6; }
+.cat-item.active .cat-label { opacity: 1; color: var(--gold); }
+
+.menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 60px 100px; }
+.card-web { border: 1px solid var(--border); transition: var(--transition); overflow: hidden; background: #fff; text-align: center; }
+.card-web:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+
+.img-container { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #f9f9f9; }
+.img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+.content-web { padding: 15px; }
+.content-web h4 { font-family: 'Cinzel', serif; font-size: 13px; height: 38px; overflow: hidden; margin-bottom: 10px; }
+.price-web { color: var(--gold); font-weight: 700; font-size: 15px; margin-bottom: 15px; display: block; }
+
+.btn-add {
+    width: 100%; padding: 12px; background: var(--navy); color: var(--gold);
+    border: none; font-size: 10px; font-weight: 700; cursor: pointer;
+    letter-spacing: 2px; text-transform: uppercase; transition: 0.3s;
+}
+.btn-add:hover { background: var(--gold); color: var(--navy); }
+
+/* --- LUXURY FLOATING CART (KAPSUL) --- */
+.cart-floating {
+    position: fixed; bottom: 40px; right: 40px; background: var(--navy);
+    padding: 10px 10px 10px 25px; display: flex; align-items: center; gap: 25px;
+    border-radius: 100px; color: white; box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+    z-index: 2000; border: 1px solid rgba(197, 160, 89, 0.3); cursor: pointer; transition: var(--transition);
+}
+.total-label { font-size: 8px; letter-spacing: 2px; color: var(--gold); font-weight: 700; }
+.total-value { font-size: 18px; font-weight: 700; }
+.btn-checkout-capsule {
+    background: var(--gold); border: none; padding: 12px 30px; border-radius: 100px;
+    font-weight: 700; font-size: 11px; color: var(--navy); cursor: pointer;
+}
+
+/* --- CHECKOUT PAGE LAYOUT --- */
+.checkout-flex { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; padding: 40px 60px; }
+.checkout-card { background: #fff; padding: 25px; border: 1px solid var(--border); margin-bottom: 25px; position: relative; }
+.input-luxury { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; outline: none; font-family: 'Montserrat'; font-size: 13px; }
+.input-luxury:focus { border-color: var(--gold); }
+
+/* GPS Tracking Component */
+.btn-gps-track {
+    background: var(--gold); border: none; padding: 0 25px; cursor: pointer;
+    color: var(--navy); font-weight: 700; font-size: 10px; letter-spacing: 1px;
+}
+.route-preview-box {
+    margin-top: 15px; padding: 20px; background: #f9f9f9; 
+    border: 1px dashed var(--gold); border-radius: 4px; text-align: center;
+}
+.btn-map-link {
+    display: inline-block; padding: 10px 20px; background: var(--navy); color: white;
+    text-decoration: none; font-size: 11px; font-weight: 700; border-radius: 2px; margin-top: 10px;
+}
+
+/* Ringkasan & Tombol Hapus */
+.summary-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid #f0f0f0;
+}
+.btn-remove-item {
+    background: none; border: none; color: #ff4d4d; font-size: 18px;
+    font-weight: 700; cursor: pointer; padding: 0 5px;
+}
+.btn-remove-item:hover { color: var(--navy); transform: scale(1.2); }
+
+.payment-detail-box {
+    background: var(--navy); color: white; padding: 20px;
+    border-left: 4px solid var(--gold); margin: 15px 0; border-radius: 4px;
+}
+
+.btn-confirm-master {
+    width: 100%; padding: 20px; background: var(--navy); color: var(--gold);
+    border: none; font-weight: 700; font-size: 13px; letter-spacing: 2px; cursor: pointer; transition: 0.3s;
+}
+.btn-confirm-master:hover { background: var(--gold); color: var(--navy); }
+
+/* --- FOOTER --- */
+.footer-web { background: var(--navy); padding: 60px; color: white; text-align: center; }
+.footer-logo { font-family: 'Cinzel', serif; letter-spacing: 4px; margin-bottom: 20px; font-weight: 700; }
+.footer-line { width: 40px; height: 1px; background: rgba(255,255,255,0.2); margin: 0 auto 20px; }
+.footer-web p { font-size: 10px; letter-spacing: 3px; opacity: 0.6; }
+
+/* Animations */
+.fade-in { animation: fadeIn 0.8s ease-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive Label */
+label { display: block; font-size: 10px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; color: #888; text-transform: uppercase; }

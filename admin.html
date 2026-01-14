@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Control Admin | White House</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body style="background:#f4f4f4; padding: 20px;">
+
+    <audio id="notif-sound-cute" src="https://files.catbox.moe/97p5m7.mp3" preload="auto"></audio>
+
+    <div class="container-web" style="max-width: 1200px; padding: 40px; margin-bottom: 50px;">
+        
+        <nav style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: #0a1128; padding: 15px; border-radius: 8px;">
+            <span style="font-family:'Cinzel'; color: #c5a059; font-weight: 700;">WH - ADMIN PANEL</span>
+            <div style="display: flex; gap: 15px;">
+                <a href="index.html" style="color: white; text-decoration: none; font-size: 11px; font-weight: 700;">BERANDA</a>
+                <a href="menu.html" style="color: white; text-decoration: none; font-size: 11px; font-weight: 700;">MENU</a>
+                <a href="checkout.html" style="color: white; text-decoration: none; font-size: 11px; font-weight: 700;">CHECKOUT</a>
+            </div>
+        </nav>
+
+        <h1 style="font-family:'Cinzel'; border-bottom: 2px solid #c5a059; padding-bottom: 10px;">Master Control Panel</h1>
+        
+        <div id="audio-hint" style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-size: 11px; font-weight: 600;">
+            ⚠️ AKTIFKAN SUARA: Klik di mana saja pada layar ini agar notifikasi "Kak, ada pesanan" bisa langsung berbunyi otomatis.
+        </div>
+
+        <section class="checkout-card" style="margin-top: 30px; background: #fff; padding: 20px; border-radius: 8px;">
+            <h3 style="margin-bottom: 20px; color: #0a1128;">+ Tambah Produk Baru</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
+                <div><label>Nama Produk</label><input type="text" id="add-nama" class="input-luxury"></div>
+                <div>
+                    <label>Kategori</label>
+                    <select id="add-kategori" class="input-luxury">
+                        <option value="coffee">Coffee</option>
+                        <option value="non-coffee">Non-Coffee</option>
+                        <option value="snacks">Snacks</option>
+                        <option value="berat">Heavy Food</option>
+                    </select>
+                </div>
+                <div><label>Harga (Rp)</label><input type="number" id="add-harga" class="input-luxury"></div>
+                <div><label>Stok Awal</label><input type="number" id="add-stok" class="input-luxury"></div>
+                <div><label>Foto Produk</label><input type="file" id="add-foto" class="input-luxury" accept="image/*" style="padding:7px;"></div>
+                <div style="display:flex; align-items:flex-end;"><button onclick="tambahProduk()" class="btn-confirm-master" style="padding:12px; margin-bottom:15px;">SIMPAN</button></div>
+            </div>
+        </section>
+
+        <section class="checkout-card" style="margin-top: 40px; background: #fff; padding: 20px; border-radius: 8px; border: 2px solid #c5a059;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: #0a1128;">🔔 Pesanan Masuk (Real-time)</h3>
+                <button onclick="resetOrders()" style="background:#ff4d4d; color:white; border:none; padding:8px 15px; cursor:pointer; font-size: 11px; border-radius: 4px;">KOSONGKAN DATA PESANAN</button>
+            </div>
+            <div id="admin-order-list"></div>
+        </section>
+
+        <section class="checkout-card" style="margin-top: 40px; background: #fff; padding: 20px; border-radius: 8px;">
+            <h3 style="margin-bottom: 20px;">Pengaturan Produk & Stok</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                    <thead style="background: #0a1128; color: white;">
+                        <tr>
+                            <th style="padding: 15px;">Foto</th>
+                            <th>Nama & Edit</th>
+                            <th>Harga (Rp)</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-stock-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Variabel pelacak pesanan
+        let lastOrderCount = (JSON.parse(localStorage.getItem('wh_orders')) || []).length;
+        let audioEnabled = false;
+
+        // --- IZIN AUDIO ---
+        document.addEventListener('click', () => {
+            if(!audioEnabled) {
+                audioEnabled = true;
+                document.getElementById('audio-hint').style.display = 'none';
+                console.log("Audio Ready");
+            }
+        }, { once: true });
+
+        // --- FUNGSI SUARA ---
+        function playCuteNotif() {
+            const sound = document.getElementById('notif-sound-cute');
+            sound.currentTime = 0; 
+            sound.play().catch(e => console.log("Izin audio belum diberikan pengguna"));
+            
+            const backup = new SpeechSynthesisUtterance("Kak, ada pesanan baru");
+            backup.lang = "id-ID"; backup.pitch = 2.0; 
+            window.speechSynthesis.speak(backup);
+        }
+
+        // --- MANAJEMEN PESANAN ---
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('wh_orders')) || [];
+            const container = document.getElementById('admin-order-list');
+            container.innerHTML = orders.length === 0 ? '<p style="text-align:center; opacity:0.5;">Belum ada pesanan masuk.</p>' : '';
+            
+            orders.reverse().forEach(o => {
+                let itemsList = o.items.map(i => `${i.name}`).join(', ');
+                const isAccepted = o.status === "Diterima Admin";
+
+                container.innerHTML += `
+                    <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; background: #fff; border-radius: 8px; border-left: 10px solid ${isAccepted ? '#27ae60' : '#f1c40f'};">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                            <span style="font-weight:700; color:#c5a059;">ID: ${o.orderID}</span>
+                            <span style="background:${isAccepted ? '#27ae60' : '#f1c40f'}; color:white; padding:3px 12px; border-radius:20px; font-size:10px; font-weight:700;">
+                                ${isAccepted ? '✓ DITERIMA' : '⌛ MENUNGGU'}
+                            </span>
+                        </div>
+                        
+                        <p><strong>Pembeli:</strong> ${o.customer} (<a href="https://wa.me/${o.phone}" target="_blank" style="color:green; text-decoration:none;">${o.phone}</a>)</p>
+                        <p><strong>Pesanan:</strong> ${itemsList}</p>
+                        
+                        <div style="background: #fff9e6; padding: 12px; border-left: 4px solid #d4af37; margin: 15px 0;">
+                            <strong style="font-size:12px;">📝 REQUEST RASA / CATATAN:</strong><br>
+                            <span style="font-size:14px; color:#555;">${o.note || 'Tidak ada catatan.'}</span>
+                        </div>
+
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 200px;">
+                                <p><strong>Bukti Pembayaran:</strong></p>
+                                <img src="${o.paymentImg || 'https://via.placeholder.com/150?text=Tanpa+Bukti'}" 
+                                     style="width: 100%; max-width: 180px; border-radius: 5px; border: 1px solid #ddd; cursor:pointer;" 
+                                     onclick="window.open(this.src)">
+                            </div>
+
+                            <div style="flex: 1; min-width: 200px;">
+                                <p><strong>Total:</strong> <span style="font-size:20px; color:green; font-weight:700;">Rp ${o.total.toLocaleString()}</span></p>
+                                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                                    ${!isAccepted ? `
+                                        <button onclick="terimaPesanan('${o.orderID}')" style="background:#27ae60; color:white; border:none; padding:12px; border-radius:5px; font-weight:700; cursor:pointer;">TERIMA PESANAN ✅</button>
+                                    ` : `
+                                        <button disabled style="background:#eee; color:#888; border:none; padding:12px; border-radius:5px; font-weight:700;">PESANAN TELAH DITERIMA</button>
+                                    `}
+                                    <a href="${o.mapRoute}" target="_blank" style="background:#0a1128; color:white; text-decoration:none; padding:12px; border-radius:5px; text-align:center; font-weight:700; font-size:12px;">➔ NAVIGASI MAPS</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function terimaPesanan(orderID) {
+            let orders = JSON.parse(localStorage.getItem('wh_orders')) || [];
+            const idx = orders.findIndex(o => o.orderID === orderID);
+            if (idx !== -1) {
+                orders[idx].status = "Diterima Admin";
+                localStorage.setItem('wh_orders', JSON.stringify(orders));
+                loadOrders();
+            }
+        }
+
+        // --- MANAJEMEN PRODUK ---
+        function loadAdminData() {
+            const products = JSON.parse(localStorage.getItem('wh_products')) || [];
+            const tbody = document.getElementById('admin-stock-table');
+            tbody.innerHTML = '';
+            products.forEach((p) => {
+                tbody.innerHTML += `
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 10px; text-align:center;">
+                            <img src="${p.img}" id="img-prev-${p.id}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                            <label for="change-img-${p.id}" style="font-size:8px; cursor:pointer; color:#c5a059; display:block; margin-top:5px;">GANTI FOTO</label>
+                            <input type="file" id="change-img-${p.id}" style="display:none" accept="image/*" onchange="updateFotoProduk(this, ${p.id})">
+                        </td>
+                        <td><input type="text" id="edit-nama-${p.id}" value="${p.name}" style="width:100%; padding:5px; border:none; background:transparent; font-weight:700;"></td>
+                        <td style="text-align:center"><input type="number" id="edit-harga-${p.id}" value="${p.price}" style="width:80px; padding:5px; text-align:center; border:none;"></td>
+                        <td style="text-align:center"><input type="number" id="edit-stok-${p.id}" value="${p.stock}" style="width:50px; padding:5px; text-align:center; border:none;"></td>
+                        <td style="text-align:center">
+                            <button onclick="updateDataProduk(${p.id})" style="background:#0a1128; color:#c5a059; border:none; padding:5px 10px; cursor:pointer; font-size:10px;">SAVE</button>
+                            <button onclick="hapusProduk(${p.id})" style="background:red; color:white; border:none; padding:5px 10px; cursor:pointer; font-size:10px;">DEL</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            loadOrders();
+        }
+
+        function updateFotoProduk(input, id) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    let products = JSON.parse(localStorage.getItem('wh_products'));
+                    const idx = products.findIndex(p => p.id === id);
+                    products[idx].img = e.target.result;
+                    localStorage.setItem('wh_products', JSON.stringify(products));
+                    document.getElementById(`img-prev-${id}`).src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updateDataProduk(id) {
+            let products = JSON.parse(localStorage.getItem('wh_products'));
+            const idx = products.findIndex(p => p.id === id);
+            products[idx].name = document.getElementById(`edit-nama-${id}`).value;
+            products[idx].price = parseInt(document.getElementById(`edit-harga-${id}`).value);
+            products[idx].stock = parseInt(document.getElementById(`edit-stok-${id}`).value);
+            localStorage.setItem('wh_products', JSON.stringify(products));
+            alert("Data Berhasil Disimpan!");
+        }
+
+        function tambahProduk() {
+            const nama = document.getElementById('add-nama').value;
+            const kategori = document.getElementById('add-kategori').value;
+            const harga = document.getElementById('add-harga').value;
+            const stok = document.getElementById('add-stok').value;
+            const fotoInput = document.getElementById('add-foto');
+            if(!nama || !harga || !fotoInput.files[0]) return alert("Lengkapi data!");
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                let products = JSON.parse(localStorage.getItem('wh_products')) || [];
+                products.push({ id: Date.now(), category: kategori, name: nama, price: parseInt(harga), stock: parseInt(stok), img: e.target.result });
+                localStorage.setItem('wh_products', JSON.stringify(products));
+                location.reload();
+            };
+            reader.readAsDataURL(fotoInput.files[0]);
+        }
+
+        function hapusProduk(id) {
+            if(confirm("Hapus?")) {
+                let products = JSON.parse(localStorage.getItem('wh_products'));
+                localStorage.setItem('wh_products', JSON.stringify(products.filter(p => p.id !== id)));
+                loadAdminData();
+            }
+        }
+
+        function resetOrders() {
+            if(confirm("Hapus semua riwayat pesanan?")) {
+                localStorage.setItem('wh_orders', JSON.stringify([]));
+                lastOrderCount = 0;
+                loadOrders();
+            }
+        }
+
+        // --- SISTEM CEK OTOMATIS CEPAT (2 Detik) ---
+        function checkNewOrders() {
+            const currentOrders = JSON.parse(localStorage.getItem('wh_orders')) || [];
+            if (currentOrders.length > lastOrderCount) {
+                playCuteNotif();
+                lastOrderCount = currentOrders.length;
+                loadOrders();
+                document.title = "🔔 PESANAN BARU!";
+                setTimeout(() => { document.title = "Master Control Admin"; }, 5000);
+            }
+        }
+
+        setInterval(checkNewOrders, 2000); 
+        window.onload = loadAdminData;
+    </script>
+</body>
+</html>
